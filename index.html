@@ -1,0 +1,2178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdourahmane Diallo — Brand & Logo Designer</title>
+<meta name="description" content="Brand & Logo Designer spécialisé en identité visuelle. Je raconte des histoires à travers des visuels.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #000000;
+  --green: #0ab71a;
+  --green-dim: rgba(10,183,26,0.12);
+  --green-glow: rgba(10,183,26,0.08);
+  --white: #ffffff;
+  --gray-100: #f5f5f5;
+  --gray-200: #e0e0e0;
+  --gray-400: #999999;
+  --gray-600: #555555;
+  --gray-800: #1a1a1a;
+  --gray-900: #0d0d0d;
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+  --font-body: 'DM Sans', 'Helvetica Neue', sans-serif;
+  --transition: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 300;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--green);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--transition), height 0.3s var(--transition), background 0.3s;
+  mix-blend-mode: normal;
+}
+.cursor-follower {
+  position: fixed;
+  width: 38px; height: 38px;
+  border: 1px solid rgba(10,183,26,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s var(--transition-fast), width 0.3s var(--transition), height 0.3s var(--transition), border-color 0.3s;
+}
+.cursor.hover { width: 6px; height: 6px; }
+.cursor-follower.hover { width: 60px; height: 60px; border-color: var(--green); }
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--green); }
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.5rem 4rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  mix-blend-mode: normal;
+}
+nav::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.95) 0%, transparent 100%);
+  z-index: -1;
+}
+.nav-logo {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--white);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--green); }
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--green); }
+.nav-cta {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--black);
+  background: var(--green);
+  padding: 0.6rem 1.4rem;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: transform 0.3s var(--transition), box-shadow 0.3s;
+  font-weight: 500;
+}
+.nav-cta:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(10,183,26,0.4); }
+
+/* HAMBURGER */
+.nav-hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: none;
+  padding: 4px;
+}
+.nav-hamburger span {
+  display: block;
+  width: 24px; height: 1px;
+  background: var(--white);
+  transition: transform 0.3s var(--transition), opacity 0.3s;
+}
+.nav-hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-hamburger.open span:nth-child(2) { opacity: 0; }
+.nav-hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* MOBILE NAV */
+.mobile-nav {
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  z-index: 99;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.5rem;
+  transform: translateY(-100%);
+  transition: transform 0.6s var(--transition);
+}
+.mobile-nav.open { transform: translateY(0); }
+.mobile-nav a {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--white);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  transition: color 0.3s;
+}
+.mobile-nav a:hover { color: var(--green); }
+
+/* HERO */
+#hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 4rem;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg-line {
+  position: absolute;
+  top: 50%; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(10,183,26,0.15), transparent);
+  transform: translateY(-50%);
+}
+.hero-grid-lines {
+  position: absolute;
+  inset: 0;
+  background-image: 
+    linear-gradient(rgba(10,183,26,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(10,183,26,0.03) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
+.hero-content { position: relative; z-index: 2; max-width: 900px; }
+.hero-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 1s var(--transition) 0.3s forwards;
+}
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 10vw, 9rem);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 1.2s var(--transition) 0.5s forwards;
+}
+.hero-title em {
+  font-style: italic;
+  color: var(--green);
+}
+.hero-tagline {
+  font-size: 1rem;
+  color: var(--gray-400);
+  max-width: 400px;
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 1s var(--transition) 0.8s forwards;
+}
+.hero-actions {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  opacity: 0;
+  animation: fadeUp 1s var(--transition) 1s forwards;
+}
+.btn-primary {
+  background: var(--green);
+  color: var(--black);
+  padding: 0.9rem 2.2rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: transform 0.3s var(--transition), box-shadow 0.3s;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.btn-primary:hover { transform: scale(1.05) translateY(-2px); box-shadow: 0 15px 40px rgba(10,183,26,0.35); }
+.btn-ghost {
+  color: var(--white);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.3s, gap 0.3s;
+}
+.btn-ghost:hover { color: var(--green); gap: 0.8rem; }
+.btn-arrow { display: inline-block; transition: transform 0.3s; }
+.btn-ghost:hover .btn-arrow { transform: translateX(4px); }
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 3rem;
+  left: 4rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 1s var(--transition) 1.5s forwards;
+}
+.hero-scroll-line {
+  width: 40px; height: 1px;
+  background: var(--green);
+  animation: scrollLine 2s ease-in-out infinite;
+}
+.hero-scroll-text {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray-600);
+}
+.hero-number {
+  position: absolute;
+  right: 4rem;
+  bottom: 3rem;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  color: var(--gray-600);
+  letter-spacing: 0.1em;
+  opacity: 0;
+  animation: fadeUp 1s var(--transition) 1.5s forwards;
+}
+.hero-number span { color: var(--green); }
+
+/* SECTIONS */
+section { position: relative; z-index: 2; }
+.section-padding { padding: 8rem 4rem; }
+
+/* DIVIDER */
+.section-divider {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.08), transparent);
+  margin: 0 4rem;
+  width: calc(100% - 8rem);
+}
+
+/* SECTION HEADER */
+.section-eyebrow {
+  font-size: 0.65rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-eyebrow::before {
+  content: '';
+  display: block;
+  width: 30px; height: 1px;
+  background: var(--green);
+}
+
+/* ABOUT */
+#about .about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+#about h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin-bottom: 2rem;
+}
+#about h2 em { font-style: italic; color: var(--green); }
+.about-text p {
+  font-size: 1rem;
+  color: var(--gray-400);
+  line-height: 1.9;
+  margin-bottom: 1.5rem;
+}
+.about-text p strong {
+  color: var(--white);
+  font-weight: 400;
+}
+.about-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 3rem;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.stat-item {}
+.stat-number {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.stat-number span { color: var(--green); }
+.stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-600);
+  margin-top: 0.4rem;
+}
+.about-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.tool-badge {
+  padding: 0.5rem 1.2rem;
+  border: 1px solid rgba(10,183,26,0.25);
+  border-radius: 100px;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  color: var(--gray-400);
+  transition: border-color 0.3s, color 0.3s;
+}
+.tool-badge:hover { border-color: var(--green); color: var(--green); }
+
+/* SERVICES */
+#services { background: var(--gray-900); }
+#services h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 4rem;
+  max-width: 600px;
+}
+#services h2 em { font-style: italic; color: var(--green); }
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+.service-card {
+  padding: 3rem 2.5rem;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  transition: background 0.5s;
+  position: relative;
+  overflow: hidden;
+}
+.service-card:last-child { border-right: none; }
+.service-card::before {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--green);
+  transform: scaleX(0);
+  transition: transform 0.5s var(--transition);
+  transform-origin: left;
+}
+.service-card:hover::before { transform: scaleX(1); }
+.service-card:hover { background: rgba(10,183,26,0.04); }
+.service-num {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  color: var(--green);
+  margin-bottom: 2rem;
+  opacity: 0.7;
+}
+.service-icon {
+  width: 48px; height: 48px;
+  margin-bottom: 1.5rem;
+  opacity: 0.8;
+}
+.service-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 400;
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+.service-card p {
+  font-size: 0.9rem;
+  color: var(--gray-400);
+  line-height: 1.8;
+}
+.service-list {
+  margin-top: 1.5rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.service-list li {
+  font-size: 0.8rem;
+  color: var(--gray-600);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.service-list li::before {
+  content: '';
+  width: 4px; height: 4px;
+  background: var(--green);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* PORTFOLIO */
+#portfolio { background: var(--black); }
+.portfolio-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 3rem;
+}
+#portfolio h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  line-height: 1.1;
+}
+#portfolio h2 em { font-style: italic; color: var(--green); }
+.portfolio-filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 0.45rem 1.2rem;
+  border-radius: 100px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: none;
+  color: var(--gray-400);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all 0.3s;
+  font-family: var(--font-body);
+}
+.filter-btn.active, .filter-btn:hover {
+  border-color: var(--green);
+  color: var(--green);
+  background: var(--green-dim);
+}
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: 1.5px;
+}
+.project-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--gray-900);
+  aspect-ratio: 4/3;
+  cursor: none;
+}
+.project-card.large { grid-column: span 2; aspect-ratio: 16/7; }
+.project-img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--transition), filter 0.5s;
+  filter: saturate(0.7);
+}
+.project-card:hover .project-img { transform: scale(1.06); filter: saturate(1); }
+.project-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 2rem;
+  transform: translateY(15px);
+  opacity: 0.85;
+  transition: all 0.5s var(--transition);
+}
+.project-card:hover .project-overlay { transform: translateY(0); opacity: 1; }
+.project-cat {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--green);
+  margin-bottom: 0.5rem;
+}
+.project-title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+.project-desc {
+  font-size: 0.82rem;
+  color: var(--gray-400);
+  line-height: 1.6;
+  max-width: 360px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s var(--transition) 0.1s;
+}
+.project-card:hover .project-desc { opacity: 1; transform: translateY(0); }
+.project-link-btn {
+  margin-top: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all 0.4s var(--transition) 0.15s;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: none;
+  font-family: var(--font-body);
+}
+.project-card:hover .project-link-btn { opacity: 1; transform: translateY(0); }
+.project-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--gray-900);
+  position: relative;
+}
+.project-placeholder-inner {
+  text-align: center;
+  padding: 2rem;
+}
+.project-placeholder-icon {
+  width: 60px; height: 60px;
+  margin: 0 auto 1rem;
+  opacity: 0.15;
+}
+.project-placeholder-text {
+  font-size: 0.75rem;
+  color: var(--gray-600);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.portfolio-empty {
+  text-align: center;
+  padding: 6rem 2rem;
+  color: var(--gray-600);
+}
+.portfolio-empty p {
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
+/* PROJECT MODAL */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 500;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 2rem;
+  overflow-y: auto;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--transition);
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-content {
+  background: var(--gray-900);
+  max-width: 900px;
+  width: 100%;
+  margin: auto;
+  transform: translateY(30px);
+  transition: transform 0.5s var(--transition);
+}
+.modal-overlay.open .modal-content { transform: translateY(0); }
+.modal-close {
+  position: fixed;
+  top: 2rem; right: 2rem;
+  width: 44px; height: 44px;
+  background: var(--gray-800);
+  border: none;
+  border-radius: 50%;
+  cursor: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--white);
+  transition: background 0.3s, transform 0.3s;
+  z-index: 501;
+}
+.modal-close:hover { background: var(--green); transform: rotate(90deg); }
+.modal-gallery {
+  width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  background: var(--gray-800);
+}
+.modal-gallery img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.modal-gallery-placeholder {
+  width: 100%; height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 300;
+  color: var(--gray-600);
+  letter-spacing: 0.1em;
+}
+.modal-body { padding: 3rem; }
+.modal-meta {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.modal-tag {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(10,183,26,0.3);
+  border-radius: 100px;
+  color: var(--green);
+}
+.modal-title {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 300;
+  margin-bottom: 1rem;
+  line-height: 1.1;
+}
+.modal-desc {
+  font-size: 1rem;
+  color: var(--gray-400);
+  line-height: 1.9;
+  margin-bottom: 2rem;
+}
+.modal-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  padding: 2rem 0;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  margin-bottom: 2rem;
+}
+.modal-detail-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gray-600);
+  margin-bottom: 0.4rem;
+}
+.modal-detail-value {
+  font-size: 0.95rem;
+  color: var(--white);
+}
+
+/* PROCESS */
+#process { background: var(--gray-900); }
+#process h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 300;
+  margin-bottom: 5rem;
+  text-align: center;
+}
+#process h2 em { font-style: italic; color: var(--green); }
+.process-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  position: relative;
+  gap: 0;
+}
+.process-steps::before {
+  content: '';
+  position: absolute;
+  top: 28px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(to right, var(--green), rgba(10,183,26,0.1));
+}
+.process-step {
+  text-align: center;
+  padding: 0 1.5rem;
+  position: relative;
+}
+.step-num {
+  width: 56px; height: 56px;
+  border: 1px solid rgba(10,183,26,0.35);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 2rem;
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  color: var(--green);
+  background: var(--gray-900);
+  position: relative;
+  z-index: 1;
+  transition: background 0.3s, border-color 0.3s;
+}
+.process-step:hover .step-num { background: var(--green); color: var(--black); border-color: var(--green); }
+.step-title {
+  font-size: 1rem;
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+  letter-spacing: 0.02em;
+}
+.step-desc {
+  font-size: 0.85rem;
+  color: var(--gray-400);
+  line-height: 1.7;
+}
+
+/* CONTACT */
+#contact { background: var(--black); }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: start;
+}
+#contact h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: 2rem;
+}
+#contact h2 em { font-style: italic; color: var(--green); }
+.contact-info p {
+  color: var(--gray-400);
+  line-height: 1.8;
+  margin-bottom: 3rem;
+  font-size: 1rem;
+}
+.contact-links { display: flex; flex-direction: column; gap: 1.2rem; }
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  text-decoration: none;
+  color: var(--white);
+  font-size: 0.95rem;
+  transition: color 0.3s;
+  padding: 1rem 1.5rem;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 4px;
+  transition: border-color 0.3s, background 0.3s;
+}
+.contact-link:hover { border-color: var(--green); background: var(--green-glow); color: var(--green); }
+.contact-link-icon {
+  width: 36px; height: 36px;
+  background: rgba(10,183,26,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+.contact-form-wrapper {}
+.contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+.form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+.form-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-600);
+}
+.form-input, .form-textarea, .form-select {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 0.9rem 1.2rem;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  transition: border-color 0.3s;
+  outline: none;
+}
+.form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--green); }
+.form-textarea { resize: vertical; min-height: 140px; }
+.form-select { cursor: none; background-color: rgba(255,255,255,0.03); }
+.form-select option { background: var(--gray-900); }
+.form-submit {
+  background: var(--green);
+  color: var(--black);
+  border: none;
+  padding: 1rem 2rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: transform 0.3s var(--transition), box-shadow 0.3s;
+  font-family: var(--font-body);
+  align-self: flex-start;
+}
+.form-submit:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(10,183,26,0.4); }
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 3rem;
+  color: var(--green);
+}
+.form-success-icon { font-size: 3rem; margin-bottom: 1rem; }
+.form-success h3 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+}
+.form-success p { color: var(--gray-400); }
+
+/* FOOTER */
+footer {
+  padding: 3rem 4rem;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+.footer-logo {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.footer-logo span { color: var(--green); }
+.footer-copy {
+  font-size: 0.75rem;
+  color: var(--gray-600);
+  letter-spacing: 0.05em;
+}
+.footer-back {
+  width: 44px; height: 44px;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--white);
+  font-size: 1.1rem;
+  transition: border-color 0.3s, background 0.3s, transform 0.3s;
+}
+.footer-back:hover { border-color: var(--green); background: var(--green); transform: translateY(-4px); }
+
+/* ADMIN TOGGLE */
+.admin-toggle {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 200;
+  width: 52px; height: 52px;
+  background: var(--gray-900);
+  border: 1px solid rgba(10,183,26,0.25);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: none;
+  transition: background 0.3s, border-color 0.3s, transform 0.3s;
+  font-size: 1.2rem;
+}
+.admin-toggle:hover { background: var(--green-dim); border-color: var(--green); transform: scale(1.1); }
+
+/* ADMIN PANEL */
+.admin-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  z-index: 300;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s;
+}
+.admin-overlay.open { opacity: 1; pointer-events: all; }
+.admin-panel {
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  width: 520px;
+  max-width: 100vw;
+  background: var(--gray-900);
+  border-left: 1px solid rgba(255,255,255,0.06);
+  z-index: 400;
+  transform: translateX(100%);
+  transition: transform 0.5s var(--transition);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.admin-panel.open { transform: translateX(0); }
+.admin-header {
+  padding: 1.5rem 2rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+.admin-header h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+.admin-header h3 span { color: var(--green); }
+.admin-close {
+  background: none;
+  border: none;
+  color: var(--gray-400);
+  font-size: 1.2rem;
+  cursor: none;
+  transition: color 0.3s, transform 0.3s;
+}
+.admin-close:hover { color: var(--white); transform: rotate(90deg); }
+
+/* LOGIN */
+.admin-login {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 3rem 2rem;
+}
+.admin-login-logo {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  font-weight: 300;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+.admin-login-logo span { color: var(--green); }
+.admin-login p {
+  font-size: 0.82rem;
+  color: var(--gray-600);
+  margin-bottom: 3rem;
+  text-align: center;
+  letter-spacing: 0.05em;
+}
+.admin-login-form { width: 100%; max-width: 320px; display: flex; flex-direction: column; gap: 1rem; }
+.login-input {
+  width: 100%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 0.9rem 1.2rem;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.3s;
+}
+.login-input:focus { border-color: var(--green); }
+.login-btn {
+  width: 100%;
+  background: var(--green);
+  color: var(--black);
+  border: none;
+  padding: 0.9rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: none;
+  font-family: var(--font-body);
+  transition: opacity 0.3s, transform 0.3s;
+  margin-top: 0.5rem;
+}
+.login-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+.login-error {
+  font-size: 0.78rem;
+  color: #ff4444;
+  text-align: center;
+  display: none;
+  padding: 0.5rem;
+}
+.login-error.show { display: block; }
+.login-hint {
+  font-size: 0.72rem;
+  color: var(--gray-600);
+  text-align: center;
+  margin-top: 1rem;
+}
+
+/* ADMIN CONTENT */
+.admin-content {
+  flex: 1;
+  overflow-y: auto;
+  display: none;
+  flex-direction: column;
+}
+.admin-content.show { display: flex; }
+.admin-tabs {
+  display: flex;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  flex-shrink: 0;
+}
+.admin-tab {
+  flex: 1;
+  padding: 1rem;
+  background: none;
+  border: none;
+  color: var(--gray-600);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: none;
+  font-family: var(--font-body);
+  transition: color 0.3s;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.admin-tab.active { color: var(--green); border-bottom-color: var(--green); }
+.admin-tab-content { padding: 2rem; overflow-y: auto; flex: 1; }
+.admin-tab-pane { display: none; }
+.admin-tab-pane.active { display: block; }
+
+/* ADMIN FORM */
+.admin-form { display: flex; flex-direction: column; gap: 1rem; }
+.admin-form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+.admin-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gray-600);
+}
+.admin-input, .admin-textarea, .admin-select {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  outline: none;
+  transition: border-color 0.3s;
+  width: 100%;
+}
+.admin-input:focus, .admin-textarea:focus, .admin-select:focus { border-color: var(--green); }
+.admin-textarea { resize: vertical; min-height: 90px; }
+.admin-select { cursor: none; background-color: rgba(13,13,13,0.9); }
+.admin-select option { background: var(--gray-900); }
+.admin-btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: none;
+  font-family: var(--font-body);
+  transition: all 0.3s;
+  border: none;
+}
+.admin-btn-primary { background: var(--green); color: var(--black); }
+.admin-btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+.admin-btn-secondary {
+  background: none;
+  color: var(--gray-400);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+.admin-btn-secondary:hover { border-color: var(--white); color: var(--white); }
+.admin-btn-danger { background: rgba(255,68,68,0.15); color: #ff6666; border: 1px solid rgba(255,68,68,0.2); }
+.admin-btn-danger:hover { background: rgba(255,68,68,0.25); }
+
+/* ADMIN PROJECTS LIST */
+.admin-projects-list { display: flex; flex-direction: column; gap: 1rem; }
+.admin-project-item {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 4px;
+  padding: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.admin-project-item:hover { border-color: rgba(255,255,255,0.12); }
+.admin-project-info {}
+.admin-project-title { font-size: 0.95rem; font-weight: 400; margin-bottom: 0.3rem; }
+.admin-project-cat {
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+.admin-project-actions { display: flex; gap: 0.5rem; flex-shrink: 0; }
+.admin-action-btn {
+  width: 34px; height: 34px;
+  border-radius: 4px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: none;
+  color: var(--gray-400);
+  cursor: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: all 0.3s;
+}
+.admin-action-btn.edit:hover { border-color: var(--green); color: var(--green); }
+.admin-action-btn.del:hover { border-color: #ff4444; color: #ff4444; }
+.admin-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--gray-600);
+  font-size: 0.85rem;
+}
+.admin-section-title {
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.admin-notification {
+  position: fixed;
+  bottom: 6rem;
+  right: 2rem;
+  background: var(--green);
+  color: var(--black);
+  padding: 0.9rem 1.8rem;
+  border-radius: 100px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  z-index: 999;
+  transform: translateY(100px);
+  opacity: 0;
+  transition: all 0.4s var(--transition);
+  pointer-events: none;
+}
+.admin-notification.show { transform: translateY(0); opacity: 1; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scrollLine {
+  0%, 100% { transform: scaleX(1); opacity: 1; }
+  50% { transform: scaleX(0.4); opacity: 0.4; }
+}
+
+/* SCROLL REVEAL */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s var(--transition), transform 0.8s var(--transition);
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .service-card:nth-child(2) { border-right: none; }
+  .service-card:nth-child(3) { border-top: 1px solid rgba(255,255,255,0.06); border-right: 1px solid rgba(255,255,255,0.06); }
+  #about .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .process-steps { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .process-steps::before { display: none; }
+  .portfolio-header { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+  .project-card.large { grid-column: span 1; aspect-ratio: 4/3; }
+  .modal-details { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  nav { padding: 1.25rem 1.5rem; }
+  .nav-links, .nav-cta { display: none; }
+  .nav-hamburger { display: flex; }
+  #hero { padding: 0 1.5rem; }
+  .section-padding { padding: 5rem 1.5rem; }
+  .section-divider { margin: 0 1.5rem; width: calc(100% - 3rem); }
+  .hero-scroll-indicator, .hero-number { left: 1.5rem; }
+  .hero-number { right: 1.5rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .service-card { border-right: none; border-top: 1px solid rgba(255,255,255,0.06); }
+  .service-card:first-child { border-top: none; }
+  .process-steps { grid-template-columns: 1fr; }
+  .portfolio-grid { grid-template-columns: 1fr; }
+  footer { flex-direction: column; gap: 1.5rem; text-align: center; padding: 2rem 1.5rem; }
+  .admin-panel { width: 100%; }
+  .form-row { grid-template-columns: 1fr; }
+  .modal-details { grid-template-columns: 1fr; gap: 1rem; }
+  .modal-body { padding: 2rem 1.5rem; }
+  .modal-title { font-size: 2rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-follower" id="cursorFollower"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">A<span>.</span>D</a>
+  <ul class="nav-links">
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#portfolio">Projets</a></li>
+    <li><a href="#process">Processus</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Démarrer un projet</a>
+  <button class="nav-hamburger" id="hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" class="mobile-link">À propos</a>
+  <a href="#services" class="mobile-link">Services</a>
+  <a href="#portfolio" class="mobile-link">Projets</a>
+  <a href="#process" class="mobile-link">Processus</a>
+  <a href="#contact" class="mobile-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-grid-lines"></div>
+  <div class="hero-bg-line"></div>
+  <div class="hero-content">
+    <p class="hero-label">Brand & Logo Designer — Conakry, Guinée</p>
+    <h1 class="hero-title">
+      Je raconte<br>
+      des histoires<br>
+      <em>visuelles.</em>
+    </h1>
+    <p class="hero-tagline">Je transforme l'identité de marques en expériences visuelles mémorables qui captivent et convertissent.</p>
+    <div class="hero-actions">
+      <a href="#portfolio" class="btn-primary">
+        Voir mes projets
+        <span class="btn-arrow">→</span>
+      </a>
+      <a href="#contact" class="btn-ghost">
+        Travaillons ensemble
+        <span class="btn-arrow">→</span>
+      </a>
+    </div>
+  </div>
+  <div class="hero-scroll-indicator">
+    <div class="hero-scroll-line"></div>
+    <span class="hero-scroll-text">Défiler</span>
+  </div>
+  <div class="hero-number">
+    Abdourahmane<span> Diallo</span>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ABOUT -->
+<section id="about" class="section-padding">
+  <div class="about-grid">
+    <div class="about-left">
+      <p class="section-eyebrow reveal">À propos</p>
+      <h2 class="reveal">Le design<br>comme <em>langage</em><br>universel.</h2>
+      <div class="about-stats reveal reveal-delay-2">
+        <div class="stat-item">
+          <div class="stat-number" id="counterProjects">0<span>+</span></div>
+          <div class="stat-label">Projets réalisés</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">100<span>%</span></div>
+          <div class="stat-label">Clients satisfaits</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">3<span>+</span></div>
+          <div class="stat-label">Années d'expérience</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">∞</div>
+          <div class="stat-label">Créativité</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-text reveal reveal-delay-1">
+      <p>Je suis <strong>Abdourahmane Diallo</strong>, Brand & Logo Designer basé à Conakry. Ma spécialité : créer des identités visuelles qui ne se contentent pas d'être belles — elles <strong>parlent, convainquent et restent en mémoire</strong>.</p>
+      <p>Chaque projet est une opportunité de <strong>raconter une histoire</strong>. Je cherche l'essence de chaque marque, sa personnalité profonde, pour la traduire en symboles, couleurs et typographies qui créent une connexion émotionnelle authentique.</p>
+      <p>Mon approche allie <strong>rigueur stratégique</strong> et instinct créatif. Je ne livre pas juste un logo — je construis une identité complète, cohérente et durable.</p>
+      <div class="about-tools">
+        <span class="tool-badge">Photoshop</span>
+        <span class="tool-badge">Illustrator</span>
+        <span class="tool-badge">Figma</span>
+        <span class="tool-badge">Canva</span>
+        <span class="tool-badge">Branding</span>
+        <span class="tool-badge">Identité Visuelle</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SERVICES -->
+<section id="services" class="section-padding">
+  <p class="section-eyebrow reveal">Services</p>
+  <h2 class="reveal">Ce que je<br>crée pour <em>vous.</em></h2>
+  <div class="services-grid reveal reveal-delay-1">
+    <div class="service-card">
+      <div class="service-num">01</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="18" stroke="#0ab71a" stroke-width="1.5"/>
+        <circle cx="24" cy="24" r="8" fill="#0ab71a" opacity="0.2"/>
+        <path d="M24 6 L24 42" stroke="#0ab71a" stroke-width="0.75" opacity="0.4"/>
+        <path d="M6 24 L42 24" stroke="#0ab71a" stroke-width="0.75" opacity="0.4"/>
+      </svg>
+      <h3>Logo Design</h3>
+      <p>Des logos uniques, intemporels et parfaitement adaptés à l'identité de votre marque. Chaque forme a un sens.</p>
+      <ul class="service-list">
+        <li>Logo principal + variantes</li>
+        <li>Charte graphique complète</li>
+        <li>Fichiers tous formats (AI, SVG, PNG)</li>
+        <li>Déclinaisons couleur / N&B</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-num">02</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6" y="10" width="36" height="28" stroke="#0ab71a" stroke-width="1.5" rx="2"/>
+        <path d="M6 18 L42 18" stroke="#0ab71a" stroke-width="0.75" opacity="0.4"/>
+        <rect x="12" y="24" width="10" height="8" fill="#0ab71a" opacity="0.2" rx="1"/>
+        <rect x="26" y="24" width="10" height="3" fill="#0ab71a" opacity="0.15" rx="1"/>
+        <rect x="26" y="29" width="6" height="3" fill="#0ab71a" opacity="0.1" rx="1"/>
+      </svg>
+      <h3>Branding Complet</h3>
+      <p>Une identité visuelle cohérente sur tous vos supports. Je définis l'univers graphique de votre marque.</p>
+      <ul class="service-list">
+        <li>Stratégie de marque</li>
+        <li>Palette couleurs & typographie</li>
+        <li>Brand guidelines</li>
+        <li>Templates & supports marketing</li>
+      </ul>
+    </div>
+    <div class="service-card">
+      <div class="service-num">03</div>
+      <svg class="service-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8 40 L24 8 L40 40" stroke="#0ab71a" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M14 30 L34 30" stroke="#0ab71a" stroke-width="0.75" opacity="0.4"/>
+        <circle cx="24" cy="8" r="3" fill="#0ab71a" opacity="0.4"/>
+      </svg>
+      <h3>Identité Visuelle</h3>
+      <p>Flyers, affiches, cartes de visite, bannières — tous vos supports déclinés avec cohérence et impact.</p>
+      <ul class="service-list">
+        <li>Supports print & digital</li>
+        <li>Réseaux sociaux (posts, stories)</li>
+        <li>Papeterie d'entreprise</li>
+        <li>Packaging & signalétique</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PORTFOLIO -->
+<section id="portfolio" class="section-padding">
+  <div class="portfolio-header reveal">
+    <div>
+      <p class="section-eyebrow">Portfolio</p>
+      <h2>Mon <em>travail</em><br>parle pour moi.</h2>
+    </div>
+    <div class="portfolio-filters" id="portfolioFilters">
+      <button class="filter-btn active" data-filter="all">Tout</button>
+      <button class="filter-btn" data-filter="logo">Logo</button>
+      <button class="filter-btn" data-filter="branding">Branding</button>
+      <button class="filter-btn" data-filter="identite">Identité Visuelle</button>
+      <button class="filter-btn" data-filter="flyer">Flyer</button>
+    </div>
+  </div>
+  <div class="portfolio-grid reveal reveal-delay-1" id="portfolioGrid">
+    <div class="portfolio-empty">
+      <svg width="60" height="60" viewBox="0 0 60 60" fill="none" style="margin: 0 auto 1rem; display: block; opacity: 0.2;">
+        <rect x="8" y="12" width="44" height="36" rx="2" stroke="white" stroke-width="1.5"/>
+        <circle cx="30" cy="30" r="8" stroke="white" stroke-width="1.5"/>
+        <circle cx="30" cy="30" r="3" fill="white" opacity="0.5"/>
+      </svg>
+      <p style="color: var(--gray-600); font-size: 0.9rem;">Aucun projet pour l'instant.<br>Ajoutez vos premiers projets via le dashboard admin ⚙️</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROCESS -->
+<section id="process" class="section-padding">
+  <p class="section-eyebrow reveal" style="justify-content: center; text-align: center;">Processus</p>
+  <h2 class="reveal">Ma <em>méthode</em><br>de travail.</h2>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num">01</div>
+      <div class="step-title">Découverte</div>
+      <div class="step-desc">Je plonge dans votre univers, vos valeurs, votre cible. Comprendre avant de créer.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-num">02</div>
+      <div class="step-title">Exploration</div>
+      <div class="step-desc">Recherches, moodboards, directions créatives. L'idéation sans limites.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-num">03</div>
+      <div class="step-title">Création</div>
+      <div class="step-desc">Design, itérations, perfectionnement. Chaque pixel compte.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-num">04</div>
+      <div class="step-title">Livraison</div>
+      <div class="step-desc">Fichiers finaux, guide d'usage, suivi post-livraison. Engagement total.</div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CONTACT -->
+<section id="contact" class="section-padding">
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <p class="section-eyebrow">Contact</p>
+      <h2>Donnons<br>vie à votre<br><em>vision.</em></h2>
+      <p>Vous avez un projet, une idée, une marque à construire ? Je suis là. Parlons-en et créons quelque chose d'exceptionnel ensemble.</p>
+      <div class="contact-links">
+        <a href="mailto:taddiallo10@gmail.com" class="contact-link">
+          <div class="contact-link-icon">✉</div>
+          <div>
+            <div style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-600); margin-bottom: 0.2rem;">Email</div>
+            <div>taddiallo10@gmail.com</div>
+          </div>
+        </a>
+        <a href="tel:+224625441945" class="contact-link">
+          <div class="contact-link-icon">📞</div>
+          <div>
+            <div style="font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray-600); margin-bottom: 0.2rem;">Téléphone / WhatsApp</div>
+            <div>+224 625 44 19 45</div>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form-wrapper reveal reveal-delay-1">
+      <form class="contact-form" id="contactForm" onsubmit="handleFormSubmit(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Votre nom</label>
+            <input type="text" class="form-input" placeholder="John Doe" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Votre email</label>
+            <input type="email" class="form-input" placeholder="john@example.com" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Type de projet</label>
+          <select class="form-select form-input">
+            <option value="">Sélectionner...</option>
+            <option>Logo Design</option>
+            <option>Branding Complet</option>
+            <option>Identité Visuelle</option>
+            <option>Flyer / Affiche</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Votre message</label>
+          <textarea class="form-textarea" placeholder="Décrivez votre projet, vos objectifs, votre budget..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Envoyer le message →</button>
+      </form>
+      <div class="form-success" id="formSuccess">
+        <div class="form-success-icon">✓</div>
+        <h3>Message envoyé !</h3>
+        <p>Je vous réponds dans les 24 heures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">A<span>.</span>D</div>
+  <div class="footer-copy">© 2025 Abdourahmane Diallo — Brand & Logo Designer</div>
+  <a href="#hero" class="footer-back">↑</a>
+</footer>
+
+<!-- ADMIN TOGGLE -->
+<button class="admin-toggle" id="adminToggle" title="Dashboard Admin" aria-label="Ouvrir l'admin">⚙</button>
+
+<!-- ADMIN OVERLAY -->
+<div class="admin-overlay" id="adminOverlay" onclick="closeAdmin()"></div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-panel" id="adminPanel">
+  <div class="admin-header">
+    <h3>Admin <span>Panel</span></h3>
+    <button class="admin-close" onclick="closeAdmin()">✕</button>
+  </div>
+
+  <!-- LOGIN -->
+  <div class="admin-login" id="adminLogin">
+    <div class="admin-login-logo">A<span>.</span>D</div>
+    <p>Accès réservé — Dashboard Admin</p>
+    <form class="admin-login-form" onsubmit="handleLogin(event)">
+      <input type="password" class="login-input" id="loginPassword" placeholder="Mot de passe" autocomplete="current-password">
+      <button type="submit" class="login-btn">Accéder →</button>
+      <div class="login-error" id="loginError">Mot de passe incorrect</div>
+      <div class="login-hint">Mot de passe par défaut : <strong>admin2025</strong></div>
+    </form>
+  </div>
+
+  <!-- ADMIN CONTENT -->
+  <div class="admin-content" id="adminContent">
+    <div class="admin-tabs">
+      <button class="admin-tab active" onclick="switchTab('add')">+ Ajouter</button>
+      <button class="admin-tab" onclick="switchTab('manage')">Gérer</button>
+      <button class="admin-tab" onclick="switchTab('settings')">Réglages</button>
+    </div>
+    <div class="admin-tab-content">
+
+      <!-- TAB: ADD PROJECT -->
+      <div class="admin-tab-pane active" id="tab-add">
+        <div class="admin-section-title">Nouveau projet</div>
+        <form class="admin-form" id="addProjectForm" onsubmit="handleAddProject(event)">
+          <input type="hidden" id="editProjectId" value="">
+          <div class="admin-form-group">
+            <label class="admin-label">Titre du projet *</label>
+            <input type="text" class="admin-input" id="pTitle" placeholder="Ex: Identité visuelle — Brand XYZ" required>
+          </div>
+          <div class="form-row">
+            <div class="admin-form-group">
+              <label class="admin-label">Catégorie *</label>
+              <select class="admin-select" id="pCategory" required>
+                <option value="">Choisir...</option>
+                <option value="logo">Logo Design</option>
+                <option value="branding">Branding</option>
+                <option value="identite">Identité Visuelle</option>
+                <option value="flyer">Flyer / Print</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Date</label>
+              <input type="month" class="admin-input" id="pDate">
+            </div>
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Description courte *</label>
+            <textarea class="admin-textarea" id="pDesc" placeholder="Brève description du projet..." required style="min-height:70px;"></textarea>
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Étude de cas complète</label>
+            <textarea class="admin-textarea" id="pCaseStudy" placeholder="Problème, recherche, processus, solution, résultats..."></textarea>
+          </div>
+          <div class="form-row">
+            <div class="admin-form-group">
+              <label class="admin-label">Client (optionnel)</label>
+              <input type="text" class="admin-input" id="pClient" placeholder="Nom du client">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-label">Outils utilisés</label>
+              <input type="text" class="admin-input" id="pTools" placeholder="Illustrator, Figma...">
+            </div>
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Tags (séparés par virgules)</label>
+            <input type="text" class="admin-input" id="pTags" placeholder="logo, minimaliste, tech, luxury...">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">URL image principale</label>
+            <input type="url" class="admin-input" id="pImage" placeholder="https://... (lien image hébergée)">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Lien externe (optionnel)</label>
+            <input type="url" class="admin-input" id="pLink" placeholder="https://...">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Projet mis en avant (large)</label>
+            <select class="admin-select" id="pFeatured">
+              <option value="false">Non</option>
+              <option value="true">Oui — afficher en grand</option>
+            </select>
+          </div>
+          <div style="display: flex; gap: 0.75rem; padding-top: 0.5rem;">
+            <button type="submit" class="admin-btn admin-btn-primary" id="submitProjectBtn">Publier le projet →</button>
+            <button type="button" class="admin-btn admin-btn-secondary" onclick="resetProjectForm()">Annuler</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- TAB: MANAGE -->
+      <div class="admin-tab-pane" id="tab-manage">
+        <div class="admin-section-title">Projets publiés (<span id="projectCount">0</span>)</div>
+        <div class="admin-projects-list" id="adminProjectsList">
+          <div class="admin-empty">Aucun projet publié</div>
+        </div>
+      </div>
+
+      <!-- TAB: SETTINGS -->
+      <div class="admin-tab-pane" id="tab-settings">
+        <div class="admin-section-title">Réglages du site</div>
+        <div class="admin-form">
+          <div class="admin-form-group">
+            <label class="admin-label">Tagline héro</label>
+            <input type="text" class="admin-input" id="settingTagline" value="Je transforme l'identité de marques en expériences visuelles mémorables qui captivent et convertissent.">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Mot de passe admin</label>
+            <input type="password" class="admin-input" id="settingPassword" placeholder="Nouveau mot de passe">
+          </div>
+          <div class="admin-form-group">
+            <label class="admin-label">Nombre de projets réalisés</label>
+            <input type="number" class="admin-input" id="settingProjectsCount" value="0" min="0">
+          </div>
+          <button class="admin-btn admin-btn-primary" onclick="saveSettings()">Sauvegarder →</button>
+          <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06);">
+            <div class="admin-section-title" style="color: #ff6666;">Zone dangereuse</div>
+            <button class="admin-btn admin-btn-danger" onclick="clearAllData()">Effacer toutes les données</button>
+          </div>
+          <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.06);">
+            <button class="admin-btn admin-btn-secondary" onclick="logoutAdmin()">Déconnexion</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT MODAL -->
+<div class="modal-overlay" id="projectModal">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+<!-- ADMIN NOTIFICATION -->
+<div class="admin-notification" id="adminNotif"></div>
+
+<script>
+// ============================================================
+// DATA LAYER — localStorage
+// ============================================================
+const DB = {
+  get: (key, fallback) => {
+    try {
+      const v = localStorage.getItem('ad_' + key);
+      return v ? JSON.parse(v) : fallback;
+    } catch(e) { return fallback; }
+  },
+  set: (key, value) => {
+    try { localStorage.setItem('ad_' + key, JSON.stringify(value)); } catch(e) {}
+  }
+};
+
+let projects = DB.get('projects', []);
+let settings = DB.get('settings', {
+  password: 'admin2025',
+  tagline: 'Je transforme l\'identité de marques en expériences visuelles mémorables qui captivent et convertissent.',
+  projectsCount: 0
+});
+let isLoggedIn = false;
+let activeFilter = 'all';
+let editingId = null;
+
+// ============================================================
+// CURSOR
+// ============================================================
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('cursorFollower');
+let fX = 0, fY = 0, mX = 0, mY = 0;
+
+document.addEventListener('mousemove', e => {
+  mX = e.clientX; mY = e.clientY;
+  cursor.style.left = mX + 'px';
+  cursor.style.top = mY + 'px';
+});
+
+(function movFollower() {
+  fX += (mX - fX) * 0.1;
+  fY += (mY - fY) * 0.1;
+  follower.style.left = fX + 'px';
+  follower.style.top = fY + 'px';
+  requestAnimationFrame(movFollower);
+})();
+
+document.querySelectorAll('a, button, .filter-btn, .project-card, .service-card').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); follower.classList.add('hover'); });
+  el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); follower.classList.remove('hover'); });
+});
+
+// ============================================================
+// NAV / HAMBURGER
+// ============================================================
+const hamburger = document.getElementById('hamburger');
+const mobileNav = document.getElementById('mobileNav');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileNav.classList.toggle('open');
+});
+
+document.querySelectorAll('.mobile-link').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('open');
+    mobileNav.classList.remove('open');
+  });
+});
+
+// ============================================================
+// SCROLL REVEAL
+// ============================================================
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ============================================================
+// COUNTER ANIMATION
+// ============================================================
+function animateCounter(el, target, suffix) {
+  let current = 0;
+  const step = Math.ceil(target / 40);
+  const timer = setInterval(() => {
+    current = Math.min(current + step, target);
+    el.innerHTML = current + '<span>' + suffix + '</span>';
+    if (current >= target) clearInterval(timer);
+  }, 30);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const count = settings.projectsCount || projects.length;
+      animateCounter(document.getElementById('counterProjects'), count, '+');
+      counterObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+const cEl = document.getElementById('counterProjects');
+if (cEl) counterObserver.observe(cEl);
+
+// ============================================================
+// PORTFOLIO
+// ============================================================
+function renderPortfolio(filter) {
+  const grid = document.getElementById('portfolioGrid');
+  const filtered = filter === 'all' ? projects : projects.filter(p => p.category === filter);
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="portfolio-empty">
+      <svg width="60" height="60" viewBox="0 0 60 60" fill="none" style="margin: 0 auto 1rem; display: block; opacity: 0.2;">
+        <rect x="8" y="12" width="44" height="36" rx="2" stroke="white" stroke-width="1.5"/>
+        <circle cx="30" cy="30" r="8" stroke="white" stroke-width="1.5"/>
+        <circle cx="30" cy="30" r="3" fill="white" opacity="0.5"/>
+      </svg>
+      <p>${projects.length === 0 ? 'Aucun projet pour l\'instant.<br>Ajoutez vos premiers projets via le dashboard admin ⚙️' : 'Aucun projet dans cette catégorie.'}</p>
+    </div>`;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(p => `
+    <div class="project-card ${p.featured ? 'large' : ''}" data-id="${p.id}" onclick="openModal('${p.id}')">
+      ${p.image
+        ? `<img src="${p.image}" alt="${p.title}" class="project-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+           <div class="project-placeholder" style="display:none; position:absolute; inset:0;">
+             <div class="project-placeholder-inner">
+               <svg class="project-placeholder-icon" viewBox="0 0 60 60" fill="none"><rect x="8" y="12" width="44" height="36" rx="2" stroke="white" stroke-width="1.5"/><circle cx="30" cy="30" r="8" stroke="white" stroke-width="1.5"/></svg>
+               <div class="project-placeholder-text">${getCatLabel(p.category)}</div>
+             </div>
+           </div>`
+        : `<div class="project-placeholder" style="position:absolute; inset:0; display:flex;">
+             <div class="project-placeholder-inner">
+               <svg class="project-placeholder-icon" viewBox="0 0 60 60" fill="none"><rect x="8" y="12" width="44" height="36" rx="2" stroke="white" stroke-width="1.5"/><circle cx="30" cy="30" r="8" stroke="white" stroke-width="1.5"/></svg>
+               <div class="project-placeholder-text">${getCatLabel(p.category)}</div>
+             </div>
+           </div>`}
+      <div class="project-overlay">
+        <div class="project-cat">${getCatLabel(p.category)}</div>
+        <div class="project-title">${p.title}</div>
+        <div class="project-desc">${p.description}</div>
+        <button class="project-link-btn">Voir le projet →</button>
+      </div>
+    </div>
+  `).join('');
+
+  // Re-attach hover cursor for new cards
+  document.querySelectorAll('.project-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { cursor.classList.add('hover'); follower.classList.add('hover'); });
+    el.addEventListener('mouseleave', () => { cursor.classList.remove('hover'); follower.classList.remove('hover'); });
+  });
+}
+
+function getCatLabel(cat) {
+  const map = { logo: 'Logo Design', branding: 'Branding', identite: 'Identité Visuelle', flyer: 'Flyer / Print', autre: 'Autre' };
+  return map[cat] || cat || 'Design';
+}
+
+// Filters
+document.querySelectorAll('.filter-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeFilter = btn.dataset.filter;
+    renderPortfolio(activeFilter);
+  });
+});
+
+// ============================================================
+// PROJECT MODAL
+// ============================================================
+function openModal(id) {
+  const p = projects.find(pr => pr.id === id);
+  if (!p) return;
+
+  const modal = document.getElementById('projectModal');
+  const content = document.getElementById('modalContent');
+
+  content.innerHTML = `
+    <div class="modal-gallery">
+      ${p.image
+        ? `<img src="${p.image}" alt="${p.title}">`
+        : `<div class="modal-gallery-placeholder">${p.title.charAt(0)}</div>`}
+    </div>
+    <div class="modal-body">
+      <div class="modal-meta">
+        <span class="modal-tag">${getCatLabel(p.category)}</span>
+        ${p.tags ? p.tags.split(',').map(t => `<span class="modal-tag">${t.trim()}</span>`).join('') : ''}
+      </div>
+      <h2 class="modal-title">${p.title}</h2>
+      <p class="modal-desc">${p.description}</p>
+      <div class="modal-details">
+        ${p.client ? `<div><div class="modal-detail-label">Client</div><div class="modal-detail-value">${p.client}</div></div>` : ''}
+        ${p.tools ? `<div><div class="modal-detail-label">Outils</div><div class="modal-detail-value">${p.tools}</div></div>` : ''}
+        ${p.date ? `<div><div class="modal-detail-label">Date</div><div class="modal-detail-value">${p.date}</div></div>` : ''}
+      </div>
+      ${p.caseStudy ? `<div style="margin-top: 1.5rem;"><div class="modal-detail-label" style="margin-bottom: 1rem;">Étude de cas</div><p style="color: var(--gray-400); line-height: 1.9; font-size: 0.95rem; white-space: pre-line;">${p.caseStudy}</p></div>` : ''}
+      ${p.link ? `<div style="margin-top: 2rem;"><a href="${p.link}" target="_blank" class="btn-ghost" style="color: var(--green);">Voir le projet en ligne →</a></div>` : ''}
+    </div>
+  `;
+
+  modal.classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.getElementById('projectModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+document.getElementById('projectModal').addEventListener('click', e => {
+  if (e.target === document.getElementById('projectModal')) closeModal();
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { closeModal(); closeAdmin(); }
+});
+
+// ============================================================
+// ADMIN
+// ============================================================
+document.getElementById('adminToggle').addEventListener('click', () => {
+  document.getElementById('adminPanel').classList.add('open');
+  document.getElementById('adminOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+
+function closeAdmin() {
+  document.getElementById('adminPanel').classList.remove('open');
+  document.getElementById('adminOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function handleLogin(e) {
+  e.preventDefault();
+  const pw = document.getElementById('loginPassword').value;
+  if (pw === settings.password) {
+    isLoggedIn = true;
+    document.getElementById('adminLogin').style.display = 'none';
+    document.getElementById('adminContent').classList.add('show');
+    renderAdminList();
+    loadSettings();
+  } else {
+    const err = document.getElementById('loginError');
+    err.classList.add('show');
+    setTimeout(() => err.classList.remove('show'), 3000);
+  }
+}
+
+function logoutAdmin() {
+  isLoggedIn = false;
+  document.getElementById('adminLogin').style.display = 'flex';
+  document.getElementById('adminContent').classList.remove('show');
+  document.getElementById('loginPassword').value = '';
+  closeAdmin();
+}
+
+function switchTab(tab) {
+  document.querySelectorAll('.admin-tab').forEach((t, i) => {
+    t.classList.toggle('active', ['add','manage','settings'][i] === tab);
+  });
+  document.querySelectorAll('.admin-tab-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (tab === 'manage') renderAdminList();
+}
+
+function handleAddProject(e) {
+  e.preventDefault();
+  const id = editingId || Date.now().toString();
+  const project = {
+    id,
+    title: document.getElementById('pTitle').value,
+    category: document.getElementById('pCategory').value,
+    description: document.getElementById('pDesc').value,
+    caseStudy: document.getElementById('pCaseStudy').value,
+    client: document.getElementById('pClient').value,
+    tools: document.getElementById('pTools').value,
+    tags: document.getElementById('pTags').value,
+    image: document.getElementById('pImage').value,
+    link: document.getElementById('pLink').value,
+    date: document.getElementById('pDate').value,
+    featured: document.getElementById('pFeatured').value === 'true'
+  };
+
+  if (editingId) {
+    const idx = projects.findIndex(p => p.id === editingId);
+    if (idx > -1) projects[idx] = project;
+    editingId = null;
+  } else {
+    projects.unshift(project);
+  }
+
+  DB.set('projects', projects);
+  renderPortfolio(activeFilter);
+  renderAdminList();
+  resetProjectForm();
+  showNotif(editingId ? '✓ Projet modifié' : '✓ Projet publié');
+  switchTab('manage');
+}
+
+function resetProjectForm() {
+  editingId = null;
+  document.getElementById('addProjectForm').reset();
+  document.getElementById('editProjectId').value = '';
+  document.getElementById('submitProjectBtn').textContent = 'Publier le projet →';
+}
+
+function editProject(id) {
+  const p = projects.find(pr => pr.id === id);
+  if (!p) return;
+  editingId = id;
+  switchTab('add');
+  document.getElementById('pTitle').value = p.title || '';
+  document.getElementById('pCategory').value = p.category || '';
+  document.getElementById('pDesc').value = p.description || '';
+  document.getElementById('pCaseStudy').value = p.caseStudy || '';
+  document.getElementById('pClient').value = p.client || '';
+  document.getElementById('pTools').value = p.tools || '';
+  document.getElementById('pTags').value = p.tags || '';
+  document.getElementById('pImage').value = p.image || '';
+  document.getElementById('pLink').value = p.link || '';
+  document.getElementById('pDate').value = p.date || '';
+  document.getElementById('pFeatured').value = p.featured ? 'true' : 'false';
+  document.getElementById('submitProjectBtn').textContent = 'Modifier le projet →';
+}
+
+function deleteProject(id) {
+  if (!confirm('Supprimer ce projet définitivement ?')) return;
+  projects = projects.filter(p => p.id !== id);
+  DB.set('projects', projects);
+  renderPortfolio(activeFilter);
+  renderAdminList();
+  showNotif('✓ Projet supprimé');
+}
+
+function renderAdminList() {
+  const list = document.getElementById('adminProjectsList');
+  const count = document.getElementById('projectCount');
+  count.textContent = projects.length;
+
+  if (projects.length === 0) {
+    list.innerHTML = '<div class="admin-empty">Aucun projet publié</div>';
+    return;
+  }
+
+  list.innerHTML = projects.map(p => `
+    <div class="admin-project-item">
+      <div class="admin-project-info">
+        <div class="admin-project-title">${p.title}</div>
+        <div class="admin-project-cat">${getCatLabel(p.category)}</div>
+      </div>
+      <div class="admin-project-actions">
+        <button class="admin-action-btn edit" onclick="editProject('${p.id}')" title="Modifier">✎</button>
+        <button class="admin-action-btn del" onclick="deleteProject('${p.id}')" title="Supprimer">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function loadSettings() {
+  const s = settings;
+  if (document.getElementById('settingTagline')) document.getElementById('settingTagline').value = s.tagline || '';
+  if (document.getElementById('settingProjectsCount')) document.getElementById('settingProjectsCount').value = s.projectsCount || 0;
+}
+
+function saveSettings() {
+  const tagline = document.getElementById('settingTagline').value;
+  const newPw = document.getElementById('settingPassword').value;
+  const projCount = parseInt(document.getElementById('settingProjectsCount').value) || 0;
+
+  if (newPw) settings.password = newPw;
+  settings.tagline = tagline;
+  settings.projectsCount = projCount;
+  DB.set('settings', settings);
+
+  // Apply tagline live
+  document.querySelector('.hero-tagline').textContent = tagline;
+  showNotif('✓ Réglages sauvegardés');
+}
+
+function clearAllData() {
+  if (!confirm('Effacer TOUS les projets et réglages ? Cette action est irréversible.')) return;
+  projects = [];
+  settings = { password: 'admin2025', tagline: 'Je transforme l\'identité de marques en expériences visuelles mémorables qui captivent et convertissent.', projectsCount: 0 };
+  DB.set('projects', projects);
+  DB.set('settings', settings);
+  renderPortfolio(activeFilter);
+  renderAdminList();
+  showNotif('✓ Données effacées');
+}
+
+function showNotif(msg) {
+  const n = document.getElementById('adminNotif');
+  n.textContent = msg;
+  n.classList.add('show');
+  setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+// ============================================================
+// CONTACT FORM
+// ============================================================
+function handleFormSubmit(e) {
+  e.preventDefault();
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  // Apply saved settings
+  if (settings.tagline) {
+    const tag = document.querySelector('.hero-tagline');
+    if (tag) tag.textContent = settings.tagline;
+  }
+  renderPortfolio('all');
+}
+
+init();
+</script>
+</body>
+</html>
